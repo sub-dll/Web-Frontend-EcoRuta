@@ -28,24 +28,24 @@ export default function ProximosFeriados() {
 
   return (
     <section className="seccion-api api-externa" aria-labelledby="titulo-feriados">
-      <h3 id="titulo-feriados" style={{ color: "#a7f3d0", fontSize: "1.4rem", marginBottom: "0.75rem" }}>
+      <h2 id="titulo-feriados" className="titulo-seccion-api">
         Próximos feriados en Chile para planificar tu ruta
-      </h3>
+      </h2>
 
       {cargando && (
-        <p className="estado" role="status" style={{ margin: "1rem 0", maxWidth: "100%" }}>
+        <p className="estado estado-interno" role="status">
           Cargando calendario de feriados...
         </p>
       )}
 
       {!cargando && error && (
-        <p className="estado error" role="alert" style={{ margin: "1rem 0", maxWidth: "100%" }}>
+        <p className="estado error estado-interno" role="alert">
           {error}
         </p>
       )}
 
       {!cargando && !error && feriados.length === 0 && (
-        <p style={{ opacity: 0.9 }}>No hay feriados próximos disponibles por ahora.</p>
+        <p>No hay feriados próximos disponibles por ahora.</p>
       )}
 
       {!cargando && !error && feriados.length > 0 && (
@@ -54,20 +54,19 @@ export default function ProximosFeriados() {
             <li className="item-api" key={`${feriado.date}-${feriado.localName}`}>
               <div>
                 <strong style={{ color: "#a7f3d0" }}>{feriado.localName}</strong>
-                <p style={{ fontSize: "0.9rem", opacity: 0.9 }}>{feriado.date}</p>
+                <p style={{ fontSize: "0.95rem", color: "#e2e8f0" }}>{feriado.date}</p>
               </div>
             </li>
           ))}
         </ul>
       )}
 
-      <p style={{ fontSize: "0.85rem", opacity: 0.85, marginTop: "1rem" }}>
+      <p className="fuente-api">
         Fuente:{" "}
         <a
           href="https://date.nager.at/"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "#a7f3d0", textDecoration: "underline" }}
         >
           Nager.Date Public Holidays API
         </a>

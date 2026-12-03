@@ -1,20 +1,26 @@
 import { useState, useEffect } from "react";
 import { API_URL } from "../api.js";
 
+function normalizarTexto(texto) {
+  return String(texto || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
 export default function Emprendimientos() {
-  // PASO 1: Todos los hooks arriba
   const [emprendimientos, setEmprendimientos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [categoria, setCategoria] = useState("todas");
+  const [busqueda, setBusqueda] = useState("");
 
-  // PASO 2 y 3: Cargar desde la API
   useEffect(() => {
     async function cargarEmprendimientos() {
       try {
-        const respuesta = await fetch(`${API_URL}/emprendimientos`);
+        const respuesta = await fetch(API_URL + "/emprendimientos");
         if (!respuesta.ok) {
-          throw new Error(`La API respondió ${respuesta.status}`);
+          throw new Error("La API respondió " + respuesta.status);
         }
         setEmprendimientos(await respuesta.json());
       } catch {
@@ -27,7 +33,6 @@ export default function Emprendimientos() {
     cargarEmprendimientos();
   }, []);
 
-  // PASO 4: Estados de carga y error
   if (cargando) {
     return (
       <p className="lista estado" role="status">
@@ -44,60 +49,109 @@ export default function Emprendimientos() {
     );
   }
 
-  // El cálculo de visibles puede ir aquí porque no es un hook
-  const visibles =
-    categoria === "todas"
-      ? emprendimientos
-      : emprendimientos.filter((emp) => emp.categoria === categoria);
+  const aprobados = emprendimientos.filter(
+    (emp) => emp.estado_solicitud === "aprobado"
+  );
+
+  const termino = normalizarTexto(busqueda.trim());
+
+  const visibles = aprobados.filter((emp) => {
+    const coincideCategoria =
+      categoria === "todas" || emp.categoria === categoria;
+    const coincideBusqueda =
+      termino === "" ||
+      normalizarTexto(emp.nombre_local).includes(termino) ||
+      normalizarTexto(emp.comuna).includes(termino) ||
+      normalizarTexto(emp.descripcion).includes(termino);
+
+    return coincideCategoria && coincideBusqueda;
+  });
+
+  const hayFiltrosActivos = categoria !== "todas" || busqueda.trim() !== "";
+
+  function limpiarFiltros() {
+    setCategoria("todas");
+    setBusqueda("");
+  }
 
   return (
-    <div style={{ marginTop: "2rem" }}>
-      <h2 style={{ color: "#a7f3d0", textAlign: "center", fontSize: "2.5rem", marginBottom: "2rem" }}>
+    <section aria-labelledby="titulo-emprendimientos">
+      <h1 id="titulo-emprendimientos" className="titulo-pagina">
         Catálogo de Emprendimientos
-      </h2>
+      </h1>
 
-      <div className="filtros glass-panel">
-        <span style={{ fontWeight: "bold", color: "#ffffff", textShadow: "1px 1px 2px black" }}>
-          Categoría:
-        </span>
-        <button
-          type="button"
-          aria-pressed={categoria === "todas"}
-          onClick={() => setCategoria("todas")}
-        >
-          Todas
-        </button>
-        <button
-          type="button"
-          aria-pressed={categoria === "gastronomia"}
-          onClick={() => setCategoria("gastronomia")}
-        >
-          Gastronomía
-        </button>
-        <button
-          type="button"
-          aria-pressed={categoria === "alojamiento"}
-          onClick={() => setCategoria("alojamiento")}
-        >
-          Alojamiento
-        </button>
-        <button
-          type="button"
-          aria-pressed={categoria === "artesania"}
-          onClick={() => setCategoria("artesania")}
-        >
-          Artesanía
-        </button>
+      <div className="panel-busqueda">
+        <div className="campo-busqueda">
+          <label htmlFor="buscar-emprendimientos" className="filtro-etiqueta">
+            Buscar por nombre, comuna o rubro:
+          </label>
+          <input
+            id="buscar-emprendimientos"
+            type="search"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            placeholder="Ej. Temuco, Pucón, cabañas, piñones..."
+            autoComplete="off"
+          />
+        </div>
+
+        <div className="filtros-fila" role="group" aria-label="Filtrar emprendimientos por categoría">
+          <span className="filtro-etiqueta">Categoría:</span>
+          <button
+            type="button"
+            aria-pressed={categoria === "todas"}
+            onClick={() => setCategoria("todas")}
+          >
+            Todas
+          </button>
+          <button
+            type="button"
+            aria-pressed={categoria === "gastronomia"}
+            onClick={() => setCategoria("gastronomia")}
+          >
+            Gastronomía
+          </button>
+          <button
+            type="button"
+            aria-pressed={categoria === "alojamiento"}
+            onClick={() => setCategoria("alojamiento")}
+          >
+            Alojamiento
+          </button>
+          <button
+            type="button"
+            aria-pressed={categoria === "artesania"}
+            onClick={() => setCategoria("artesania")}
+          >
+            Artesanía
+          </button>
+        </div>
+
+        <div className="barra-resultados">
+          <p className="contador-resultados" role="status" aria-live="polite">
+            Mostrando <strong>{visibles.length}</strong> de{" "}
+            <strong>{aprobados.length}</strong>{" "}
+            {aprobados.length === 1 ? "emprendimiento" : "emprendimientos"}
+          </p>
+
+          {hayFiltrosActivos && (
+            <button
+              type="button"
+              className="btn-limpiar"
+              onClick={limpiarFiltros}
+            >
+              Limpiar filtros
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="card-grid">
         {visibles.map((emp) => (
-          <article className="card" key={emp.id} style={{ minHeight: "250px" }}>
+          <article className="card" key={emp.id}>
             <div className="card-content">
               <h2>{emp.nombre_local}</h2>
-              <p style={{ marginBottom: "1.5rem", fontStyle: "italic", opacity: 0.9 }}>
-                "{emp.descripcion}"
-              </p>
+              <p className="card-descripcion">"{emp.descripcion}"</p>
 
               <dl className="details">
                 <dt>Rubro</dt>
@@ -110,19 +164,33 @@ export default function Emprendimientos() {
                 <dd>{emp.telefono}</dd>
               </dl>
 
-              <button className="view-more btn-whatsapp" style={{ marginTop: "auto" }}>
+              <a
+                href={"tel:" + String(emp.telefono || "").replace(/\s+/g, "")}
+                className="view-more btn-whatsapp"
+                aria-label={"Llamar a " + emp.nombre_local + " al " + emp.telefono}
+              >
                 Contactar PYME
-              </button>
+              </a>
             </div>
           </article>
         ))}
       </div>
 
       {visibles.length === 0 && (
-        <p style={{ textAlign: "center", marginTop: "2rem", fontSize: "1.2rem" }}>
-          No hay emprendimientos registrados en esta categoría por ahora.
-        </p>
+        <div className="estado" role="status">
+          <p>No se encontraron emprendimientos con los filtros seleccionados.</p>
+          {hayFiltrosActivos && (
+            <button
+              type="button"
+              className="btn-whatsapp btn-inline"
+              style={{ marginTop: "1rem" }}
+              onClick={limpiarFiltros}
+            >
+              Mostrar todos los emprendimientos
+            </button>
+          )}
+        </div>
       )}
-    </div>
+    </section>
   );
 }

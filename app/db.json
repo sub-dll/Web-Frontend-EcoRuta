@@ -2,50 +2,181 @@
   "rutas": [
     {
       "id": 1,
-      "nombre": "Sendero Araucarias",
+      "nombre": "Sendero Araucarias Milenarias",
       "imagen": "./img/imagen-ejemplo.jpg",
-      "alt": "Sendero rodeado de árboles y araucarias",
+      "alt": "Sendero rodeado de imponentes araucarias milenarias y vegetación nativa en Conguillío",
+      "ubicacion": "P.N. Conguillío, Melipeuco",
       "distanciaKm": 5,
+      "duracion": "2 a 3 horas",
       "dificultad": "media",
       "accesible": true,
       "estado": "Activa",
-      "descripcion": "Un hermoso sendero rodeado de milenarias araucarias. Perfecto para disfrutar en familia y conectar con la naturaleza de forma tranquila."
+      "descripcion": "Un hermoso sendero rodeado de milenarias araucarias y vistas al Volcán Llaima en el Parque Nacional Conguillío. Perfecto para disfrutar en familia y conectar con el patrimonio natural de La Araucanía de forma respetuosa.",
+      "recomendacion": "El terreno tiene sectores de escorial volcánico; lleva calzado de trekking con buena suela, agua suficiente y abrigo ligero.",
+      "coordenadas": {
+        "lat": -38.6417,
+        "lng": -71.6429
+      }
     },
     {
       "id": 2,
       "nombre": "Ruta del Ñielol",
-      "imagen": "./img/fondo.jpg",
-      "alt": "Sendero en el Monumento Natural Cerro Ñielol",
+      "imagen": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80",
+      "alt": "Sendero con abundante vegetación y rayos de sol en el Cerro Ñielol",
+      "ubicacion": "Monumento Natural Cerro Ñielol, Temuco",
       "distanciaKm": 3,
+      "duracion": "1 a 1,5 horas",
       "dificultad": "baja",
       "accesible": true,
       "estado": "Activa",
-      "descripcion": "Recorrido clásico por el pulmón verde de Temuco. Cuenta con miradores y una rica biodiversidad de flora y fauna local."
+      "descripcion": "Recorrido clásico por el emblemático Monumento Natural Cerro Ñielol, el verdadero pulmón verde de Temuco. Un sendero de selva valdiviana con miradores, rica biodiversidad de avifauna y flora local protegida.",
+      "recomendacion": "Ideal para caminatas urbanas y familiares. Mantente siempre dentro de los senderos demarcados para proteger los copihues y la fauna nativa.",
+      "coordenadas": {
+        "lat": -38.7267,
+        "lng": -72.5872
+      }
     },
     {
       "id": 3,
-      "nombre": "Parque Conguillío",
-      "imagen": "./img/imagen-ejemplo.jpg",
-      "alt": "Bosque nativo y paisaje volcánico en Conguillío",
+      "nombre": "Sendero Los Paraguas",
+      "imagen": "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1200&q=80",
+      "alt": "Puente de madera rodeado de bosque nativo y vegetación exuberante",
+      "ubicacion": "Sector Los Paraguas, Vilcún",
       "distanciaKm": 12,
+      "duracion": "4 a 5 horas",
       "dificultad": "alta",
       "accesible": false,
       "estado": "Activa",
-      "descripcion": "Desafiante ruta que te lleva a través de paisajes volcánicos, lagos de colores intensos y bosques densos. Requiere buena condición física."
+      "descripcion": "Desafiante travesía por el sector Los Paraguas del Parque Nacional Conguillío. Ofrece una inmersión única en paisajes volcánicos, lagunas de altura y el avistamiento del imponente paisaje de La Araucanía andina.",
+      "recomendacion": "Requiere buena condición física. Inicia el recorrido temprano, revisa el clima antes de salir y lleva bastones de apoyo y cortaviento.",
+      "coordenadas": {
+        "lat": -38.6986,
+        "lng": -71.8167
+      }
     },
     {
       "id": 4,
-      "nombre": "Volcán Villarrica",
-      "imagen": "./img/fondo.jpg",
-      "alt": "Ascenso hacia el Volcán Villarrica",
+      "nombre": "Ascenso Cráter Volcán Villarrica",
+      "imagen": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+      "alt": "Ruta de ascenso con vistas a montañas nevadas y bosques cordilleranos",
+      "ubicacion": "P.N. Villarrica, Pucón",
       "distanciaKm": 8,
+      "duracion": "5 a 6 horas",
       "dificultad": "alta",
       "accesible": false,
       "estado": "Activa",
-      "descripcion": "Ascenso técnico hacia uno de los volcanes más activos. Ofrece vistas panorámicas impresionantes de la región de La Araucanía."
+      "descripcion": "Ascenso técnico y guiado hacia uno de los volcanes más activos y famosos de Sudamérica. Atraviesa antiguas coladas de lava y ofrece espectaculares panorámicas de los lagos y montañas de La Araucanía.",
+      "recomendacion": "Ascenso de alta montaña: obligatorio contar con guía autorizado, crampones, casco, gafas UV y verificar previamente la alerta volcánica vigente.",
+      "coordenadas": {
+        "lat": -39.42,
+        "lng": -71.9394
+      }
+    },
+    {
+      "id": 5,
+      "nombre": "Circuito Costero Lago Budi",
+      "imagen": "./img/ruta-lago-budi.jpg",
+      "alt": "Pasarela de madera bordeando las aguas del Lago Budi y vegetación costera en Puerto Saavedra",
+      "ubicacion": "Lago Budi, Puerto Saavedra",
+      "distanciaKm": 4,
+      "duracion": "1,5 a 2 horas",
+      "dificultad": "baja",
+      "accesible": true,
+      "estado": "Activa",
+      "descripcion": "Recorrido tranquilo junto al único lago salado de Sudamérica, rodeado de humedales, cisnes de cuello negro y comunidades mapuche lafkenche que preservan el turismo cultural y gastronómico de la costa.",
+      "recomendacion": "Lleva cortaviento por la brisa costera, binoculares para avistamiento de aves y respeta las zonas de anidación junto al humedal.",
+      "coordenadas": {
+        "lat": -38.8833,
+        "lng": -73.3
+      }
+    },
+    {
+      "id": 6,
+      "nombre": "Sendero Salto del Truful-Truful",
+      "imagen": "./img/ruta-truful.jpg",
+      "alt": "Cascada Salto del Truful-Truful descendiendo sobre basalto volcánico rodeada de bosque nativo",
+      "ubicacion": "Sector Truful-Truful, Melipeuco",
+      "distanciaKm": 2,
+      "duracion": "45 minutos a 1 hora",
+      "dificultad": "baja",
+      "accesible": true,
+      "estado": "Activa",
+      "descripcion": "Caminata corta y accesible hasta un impresionante salto de agua de origen glaciar y volcánico en la puerta sur del Parque Nacional Conguillío, donde se observan capas geológicas milenarias del Volcán Llaima.",
+      "recomendacion": "El mirador puede estar húmedo por la brisa de la cascada; usa calzado antideslizante y evita cruzar las barandas de seguridad.",
+      "coordenadas": {
+        "lat": -38.7986,
+        "lng": -71.6531
+      }
+    },
+    {
+      "id": 7,
+      "nombre": "Sendero Los Lagos — P.N. Huerquehue",
+      "imagen": "./img/ruta-huerquehue.jpg",
+      "alt": "Laguna verde esmeralda rodeada de araucarias y montañas en el Parque Nacional Huerquehue",
+      "ubicacion": "P.N. Huerquehue, Pucón",
+      "distanciaKm": 9,
+      "duracion": "4 a 5 horas",
+      "dificultad": "media",
+      "accesible": false,
+      "estado": "Activa",
+      "descripcion": "Uno de los trekkings más emblemáticos de la cordillera de La Araucanía. Asciende por bosques de coigües y araucarias milenarias hasta un circuito de lagunas de altura: Chico, Toro y Verde.",
+      "recomendacion": "Presenta una subida continua en el primer tramo; inicia antes de las 10:00 hrs, lleva al menos 2 litros de agua y reserva tu entrada en CONAF con anticipación.",
+      "coordenadas": {
+        "lat": -39.1567,
+        "lng": -71.7167
+      }
+    },
+    {
+      "id": 8,
+      "nombre": "Sendero Cráter Navidad",
+      "imagen": "./img/ruta-malalcahuello.jpg",
+      "alt": "Sendero de arena volcánica entre araucarias con vista a cumbres nevadas en Malalcahuello",
+      "ubicacion": "R.N. Malalcahuello, Curacautín",
+      "distanciaKm": 7,
+      "duracion": "3 a 4 horas",
+      "dificultad": "media",
+      "accesible": false,
+      "estado": "Activa",
+      "descripcion": "Ruta de paisaje lunar a los pies del Volcán Lonquimay que recorre el cono del Cráter Navidad, formado en la erupción de 1988. Combina arenas volcánicas oscuras con bosquetes de araucarias y vistas panorámicas de la cordillera.",
+      "recomendacion": "Zona muy expuesta al sol y al viento; usa bloqueador solar, lentes de sol y polainas o zapatillas cerradas por la arena volcánica fina.",
+      "coordenadas": {
+        "lat": -38.4167,
+        "lng": -71.5667
+      }
+    },
+    {
+      "id": 9,
+      "nombre": "Laguna Malleco y Bosque Nativo",
+      "imagen": "./img/ruta-tolhuaca.jpg",
+      "alt": "Laguna Malleco en calma rodeada de bosques de coigües y araucarias en el Parque Nacional Tolhuaca",
+      "ubicacion": "P.N. Tolhuaca, Victoria",
+      "distanciaKm": 11,
+      "duracion": "4,5 a 5,5 horas",
+      "dificultad": "alta",
+      "accesible": false,
+      "estado": "Activa",
+      "descripcion": "Travesía por uno de los parques menos intervenidos de La Araucanía. Conecta miradores de quebradas profundas, bosques antiguos de roble y coigüe y las aguas calmas de la Laguna Malleco.",
+      "recomendacion": "Ruta de baja señal telefónica: descarga el mapa antes de salir, avisa en guardaparques al ingresar y porta abrigo impermeable por cambios rápidos de clima.",
+      "coordenadas": {
+        "lat": -38.2211,
+        "lng": -71.7972
+      }
     }
   ],
   "emprendimientos": [
+    {
+      "id": 1,
+      "rutaId": 1,
+      "nombre_local": "Sabores Mapuche",
+      "rut_local": "76.123.456-7",
+      "categoria": "gastronomia",
+      "descripcion": "Comida ancestral elaborada con ingredientes locales y piñones de temporada.",
+      "comuna": "temuco",
+      "direccion": "Av. Caupolicán 1234",
+      "email": "contacto@saboresmapuche.cl",
+      "telefono": "+56 9 1234 5678",
+      "estado_solicitud": "aprobado"
+    },
     {
       "id": 2,
       "rutaId": 2,
@@ -60,6 +191,19 @@
       "estado_solicitud": "aprobado"
     },
     {
+      "id": 3,
+      "rutaId": 1,
+      "nombre_local": "Artesanías Pewen",
+      "rut_local": "76.987.654-3",
+      "categoria": "artesania",
+      "descripcion": "Tejidos a telar y tallados en madera nativa hechos por artesanos locales.",
+      "comuna": "temuco",
+      "direccion": "Calle Arturo Prat 620",
+      "email": "ventas@pewen.cl",
+      "telefono": "+56 9 5544 3322",
+      "estado_solicitud": "aprobado"
+    },
+    {
       "id": 4,
       "rutaId": 3,
       "nombre_local": "Ruka Pewenche",
@@ -71,6 +215,158 @@
       "email": "hola@rukapewenche.cl",
       "telefono": "+56 9 4433 2211",
       "estado_solicitud": "pendiente"
+    },
+    {
+      "id": 5,
+      "rutaId": 4,
+      "nombre_local": "Domos del Volcán",
+      "rut_local": "76.458.912-K",
+      "categoria": "alojamiento",
+      "descripcion": "Domos geodésicos con calefacción eficiente y vista directa al Volcán Villarrica.",
+      "comuna": "pucon",
+      "direccion": "Camino al Volcán Km 6",
+      "email": "reservas@domosdelvolcan.cl",
+      "telefono": "+56 9 6123 7890",
+      "estado_solicitud": "aprobado"
+    },
+    {
+      "id": 6,
+      "rutaId": 5,
+      "nombre_local": "Cocinería Lafkenche Budi",
+      "rut_local": "77.302.190-5",
+      "categoria": "gastronomia",
+      "descripcion": "Pescados frescos, catutos, sopaipillas y preparaciones tradicionales frente al Lago Budi.",
+      "comuna": "puerto saavedra",
+      "direccion": "Sector Isla Huapi s/n",
+      "email": "contacto@lafkenchebudi.cl",
+      "telefono": "+56 9 7234 5511",
+      "estado_solicitud": "aprobado"
+    },
+    {
+      "id": 7,
+      "rutaId": 6,
+      "nombre_local": "Telares del Truful",
+      "rut_local": "76.819.340-2",
+      "categoria": "artesania",
+      "descripcion": "Textiles en lana de oveja teñida con tintes naturales de hojas y cortezas nativas.",
+      "comuna": "melipeuco",
+      "direccion": "Camino a Conguillío Km 4",
+      "email": "telares@truful.cl",
+      "telefono": "+56 9 8345 1122",
+      "estado_solicitud": "aprobado"
+    },
+    {
+      "id": 8,
+      "rutaId": 7,
+      "nombre_local": "EcoCabañas Huerquehue",
+      "rut_local": "77.640.512-8",
+      "categoria": "alojamiento",
+      "descripcion": "Alojamiento familiar de bajo impacto con compostaje y senderos privados cerca del parque.",
+      "comuna": "pucon",
+      "direccion": "Camino a Paillaco Km 18",
+      "email": "hola@ecocabanashuerquehue.cl",
+      "telefono": "+56 9 9456 3344",
+      "estado_solicitud": "aprobado"
+    },
+    {
+      "id": 9,
+      "rutaId": 8,
+      "nombre_local": "Taller Madera Nativa Malalcahuello",
+      "rut_local": "76.290.471-6",
+      "categoria": "artesania",
+      "descripcion": "Tablas, utensilios y esculturas elaboradas exclusivamente con madera nativa recuperada.",
+      "comuna": "curacautin",
+      "direccion": "Ruta CH-181 Km 87",
+      "email": "taller@maderamalalcahuello.cl",
+      "telefono": "+56 9 5678 9012",
+      "estado_solicitud": "pendiente"
+    }
+  ],
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Diego Fonseca",
+      "email": "admin@ecoruta.cl",
+      "password": "Admin123!",
+      "rol": "admin",
+      "foto": "",
+      "descripcion": "Administrador de EcoRuta Temuco y entusiasta del senderismo responsable en La Araucanía.",
+      "telefono": "+56 9 1111 2222",
+      "comuna": "temuco",
+      "fechaRegistro": "2026-08-15"
+    },
+    {
+      "id": 2,
+      "nombre": "Camila Morales",
+      "email": "usuario@ecoruta.cl",
+      "password": "Usuario123!",
+      "rol": "usuario",
+      "foto": "",
+      "descripcion": "Senderista habitual de parques nacionales del sur de Chile y amante de la fotografía de bosque nativo.",
+      "telefono": "+56 9 3333 4444",
+      "comuna": "temuco",
+      "fechaRegistro": "2026-09-10"
+    },
+    {
+      "nombre": "Diego Fonseca",
+      "email": "dfonseca2024@alu.uct.cl",
+      "password": "Diego18@",
+      "rol": "usuario",
+      "foto": "data:image/jpeg;base64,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",
+      "descripcion": "soy el developer, el screw master, el qa y el maldito equipo completo",
+      "telefono": "+56977886976",
+      "comuna": "temuco",
+      "fechaRegistro": "2026-12-03",
+      "id": 3
+    }
+  ],
+  "visitas": [
+    {
+      "id": 1,
+      "usuarioId": 2,
+      "rutaId": 1,
+      "fechaVisita": "2026-10-18"
+    },
+    {
+      "id": 2,
+      "usuarioId": 2,
+      "rutaId": 2,
+      "fechaVisita": "2026-11-02"
+    },
+    {
+      "usuarioId": 3,
+      "rutaId": 1,
+      "fechaVisita": "2026-12-03",
+      "id": 3
+    }
+  ],
+  "opiniones": [
+    {
+      "id": 1,
+      "usuarioId": 2,
+      "rutaId": 1,
+      "arbolitos": 5,
+      "comentario": "Sendero muy bien señalizado, las araucarias milenarias impresionan y el mirador hacia el Llaima vale totalmente la pena.",
+      "fechaCreacion": "2026-10-18",
+      "fechaEdicion": null
+    },
+    {
+      "id": 2,
+      "usuarioId": 2,
+      "rutaId": 2,
+      "arbolitos": 4,
+      "comentario": "Excelente opción a minutos del centro de Temuco. Muy tranquilo en la mañana y con buena sombra.",
+      "fechaCreacion": "2026-11-02",
+      "fechaEdicion": null
+    },
+    {
+      "usuarioId": 3,
+      "rutaId": 1,
+      "arbolitos": 4,
+      "comentario": "que buena ruta, súbanle el sueldo al que hizo la pagina",
+      "fechaCreacion": "2026-12-03",
+      "fechaEdicion": null,
+      "id": 3
     }
   ]
 }

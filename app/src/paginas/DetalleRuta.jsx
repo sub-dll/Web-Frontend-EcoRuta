@@ -1,32 +1,30 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
 import { API_URL } from "../api.js";
+import SeccionVisitasOpiniones from "../components/SeccionVisitasOpiniones.jsx";
 import EmprendimientosRuta from "../components/EmprendimientosRuta.jsx";
 
 export default function DetalleRuta() {
-  // PASO 1: Todos los hooks arriba, antes de cualquier return
   const { id } = useParams();
   const [ruta, setRuta] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
 
-  // PASO 2 y 3: Pedir la ruta por ID cada vez que cambie :id
   useEffect(() => {
     async function cargarRuta() {
       setCargando(true);
       setError("");
 
       try {
-        const respuesta = await fetch(`${API_URL}/rutas/${id}`);
+        const respuesta = await fetch(API_URL + "/rutas/" + id);
 
-        // fetch no lanza error en 404, así que se controla aquí
         if (respuesta.status === 404) {
           setRuta(null);
           return;
         }
 
         if (!respuesta.ok) {
-          throw new Error(`La API respondió ${respuesta.status}`);
+          throw new Error("La API respondió " + respuesta.status);
         }
 
         setRuta(await respuesta.json());
@@ -40,7 +38,6 @@ export default function DetalleRuta() {
     cargarRuta();
   }, [id]);
 
-  // PASO 4: Dibujar según el estado
   if (cargando) {
     return (
       <p className="lista estado" role="status">
@@ -57,81 +54,143 @@ export default function DetalleRuta() {
     );
   }
 
-  // Si la API respondió 404 (id inexistente)
   if (!ruta) {
     return (
-      <div style={{ textAlign: "center", marginTop: "4rem", color: "white" }}>
-        <h2 style={{ fontSize: "2rem", color: "#a7f3d0" }}>Ruta no encontrada</h2>
-        <p className="lista">No existe una ruta registrada con el número {id}.</p>
-        <Link
-          to="/rutas"
-          className="btn-whatsapp"
-          style={{ display: "inline-block", width: "auto", marginTop: "1rem", textDecoration: "none" }}
-        >
+      <section className="info-block no-encontrada" aria-labelledby="titulo-no-encontrada">
+        <h1 id="titulo-no-encontrada" className="titulo-404">
+          Ruta no encontrada
+        </h1>
+        <p className="texto-intro">
+          No existe una ruta registrada con el número {id}.
+        </p>
+        <Link to="/rutas" className="btn-whatsapp btn-inline">
           Volver al catálogo
         </Link>
-      </div>
+      </section>
     );
   }
 
+  const estaAbierta = ruta.estado === "Activa";
+  const tieneMapa = Boolean(ruta.coordenadas?.lat && ruta.coordenadas?.lng);
+  const coords = tieneMapa ? ruta.coordenadas.lat + "," + ruta.coordenadas.lng : "";
+  const urlMapaEmbed = tieneMapa
+    ? "https://maps.google.com/maps?q=" + coords + "&z=12&output=embed"
+    : "";
+  const urlMapaExterno = tieneMapa
+    ? "https://www.google.com/maps/search/?api=1&query=" + coords
+    : "";
+
   return (
-    <div style={{ maxWidth: "900px", margin: "2rem auto" }}>
-      <div className="info-block glass-panel" style={{ padding: "0", overflow: "hidden" }}>
+    <div className="detalle-contenedor">
+      <article className="info-block detalle-card">
         <img
           src={ruta.imagen}
           alt={ruta.alt}
-          style={{ width: "100%", height: "400px", objectFit: "cover" }}
+          className="detalle-imagen"
         />
 
-        <div style={{ padding: "2rem" }}>
-          <h2 style={{ color: "#a7f3d0", fontSize: "2.5rem", marginBottom: "1rem" }}>
-            {ruta.nombre}
-          </h2>
-
-          <div
-            style={{
-              display: "flex",
-              gap: "2rem",
-              flexWrap: "wrap",
-              marginBottom: "1.5rem",
-              borderBottom: "1px solid rgba(255,255,255,0.2)",
-              paddingBottom: "1rem",
-            }}
-          >
-            <div>
-              <strong style={{ color: "#a7f3d0" }}>Distancia:</strong> <br />
-              {ruta.distanciaKm} km
-            </div>
-            <div>
-              <strong style={{ color: "#a7f3d0" }}>Dificultad:</strong> <br />
-              <span style={{ textTransform: "capitalize" }}>{ruta.dificultad}</span>
-            </div>
-            <div>
-              <strong style={{ color: "#a7f3d0" }}>Accesible:</strong> <br />
-              {ruta.accesible ? "Sí" : "No"}
-            </div>
-            <div>
-              <strong style={{ color: "#a7f3d0" }}>Estado:</strong> <br />
-              {ruta.estado}
-            </div>
+        <div className="detalle-contenido">
+          <div className="detalle-encabezado">
+            <h1 className="detalle-titulo">{ruta.nombre}</h1>
+            <span className={"badge-estado " + (estaAbierta ? "abierta" : "cerrada")}>
+              {estaAbierta ? "Abierta" : "Cerrada"}
+            </span>
           </div>
 
-          <h3 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>Sobre esta ruta</h3>
-          <p style={{ fontSize: "1.1rem", marginBottom: "2rem", lineHeight: "1.8" }}>
-            {ruta.descripcion}
-          </p>
+          {!estaAbierta && (
+            <p className="estado error estado-interno" role="alert">
+              Esta ruta se encuentra temporalmente cerrada por administración o mantenimiento.
+            </p>
+          )}
 
-          <Link
-            to="/rutas"
-            className="btn-whatsapp"
-            style={{ display: "inline-block", textDecoration: "none", width: "auto" }}
-          >
-            ← Volver a todas las rutas
-          </Link>
+          <dl className="detalle-meta">
+            <div>
+              <dt>Ubicación</dt>
+              <dd>{ruta.ubicacion || "La Araucanía"}</dd>
+            </div>
+            <div>
+              <dt>Distancia</dt>
+              <dd>{ruta.distanciaKm} km</dd>
+            </div>
+            <div>
+              <dt>Duración estimada</dt>
+              <dd>{ruta.duracion || "Por confirmar"}</dd>
+            </div>
+            <div>
+              <dt>Dificultad</dt>
+              <dd style={{ textTransform: "capitalize" }}>{ruta.dificultad}</dd>
+            </div>
+            <div>
+              <dt>Accesible</dt>
+              <dd>{ruta.accesible ? "Sí" : "No"}</dd>
+            </div>
+            <div>
+              <dt>Estado</dt>
+              <dd>{estaAbierta ? "Abierta" : "Cerrada"}</dd>
+            </div>
+          </dl>
+
+          <h2 className="detalle-subtitulo">Sobre esta ruta</h2>
+          <p className="detalle-descripcion">{ruta.descripcion}</p>
+
+          <div className="detalle-avisos-grid">
+            {ruta.recomendacion && (
+              <section className="detalle-nota" aria-labelledby="titulo-recomendacion">
+                <h2 id="titulo-recomendacion" className="detalle-nota-titulo">
+                  Recomendación para el recorrido
+                </h2>
+                <p>{ruta.recomendacion}</p>
+              </section>
+            )}
+
+            <section className="detalle-nota sello-ecoruta" aria-labelledby="titulo-sello">
+              <h2 id="titulo-sello" className="detalle-nota-titulo">
+                Sello EcoRuta · No dejes rastro
+              </h2>
+              <p>
+                Respeta la flora y fauna nativa, mantente en el sendero marcado y regresa con todos tus residuos.
+              </p>
+            </section>
+          </div>
+
+          {tieneMapa && (
+            <section className="detalle-mapa-seccion" aria-labelledby="titulo-mapa">
+              <div className="mapa-cabecera">
+                <h2 id="titulo-mapa" className="detalle-subtitulo" style={{ marginBottom: 0 }}>
+                  Ubicación en el mapa
+                </h2>
+                <a
+                  href={urlMapaExterno}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-limpiar"
+                  aria-label={"Abrir ubicación de " + ruta.nombre + " en Google Maps"}
+                >
+                  Abrir en Google Maps ↗
+                </a>
+              </div>
+
+              <div className="mapa-contenedor">
+                <iframe
+                  src={urlMapaEmbed}
+                  className="mapa-iframe"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title={"Mapa interactivo de " + ruta.nombre}
+                />
+              </div>
+            </section>
+          )}
+
+          <div className="detalle-acciones">
+            <Link to="/rutas" className="btn-whatsapp btn-inline">
+              ← Volver a todas las rutas
+            </Link>
+          </div>
         </div>
-      </div>
+      </article>
 
-      {/* Recurso asociado que se conectará en el Encargo D */}
+      <SeccionVisitasOpiniones ruta={ruta} />
       <EmprendimientosRuta rutaId={ruta.id} />
     </div>
   );
