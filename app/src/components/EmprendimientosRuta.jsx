@@ -3,16 +3,19 @@ import { API_URL } from "../api.js";
 import FormularioEmprendimiento from "./FormularioEmprendimiento.jsx";
 
 export default function EmprendimientosRuta({ rutaId }) {
-  // PASO 1: Todos los hooks arriba, antes de cualquier return
   const [emprendimientos, setEmprendimientos] = useState([]);
   const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState("");
+  const [errorCarga, setErrorCarga] = useState("");
+  const [errorAccion, setErrorAccion] = useState("");
+  const [mensaje, setMensaje] = useState("");
+  const [procesandoId, setProcesandoId] = useState(null);
 
-  // PASO 2 y 3: Pedir solo los emprendimientos de esta ruta cada vez que cambie rutaId
   useEffect(() => {
     async function cargarEmprendimientos() {
       setCargando(true);
-      setError("");
+      setErrorCarga("");
+      setErrorAccion("");
+      setMensaje("");
 
       try {
         const respuesta = await fetch(`${API_URL}/emprendimientos?rutaId=${rutaId}`);
@@ -21,7 +24,7 @@ export default function EmprendimientosRuta({ rutaId }) {
         }
         setEmprendimientos(await respuesta.json());
       } catch {
-        setError("No se pudieron cargar los emprendimientos de esta ruta. ¿Está corriendo la API?");
+        setErrorCarga("No se pudieron cargar los emprendimientos de esta ruta. ¿Está corriendo la API?");
       } finally {
         setCargando(false);
       }
@@ -30,26 +33,65 @@ export default function EmprendimientosRuta({ rutaId }) {
     cargarEmprendimientos();
   }, [rutaId]);
 
-  // Borrar: primero responde la API, después se actualiza la pantalla
-  async function borrar(idEmprendimiento) {
+  async function cambiarEstado(emp) {
+    setErrorAccion("");
+    setMensaje("");
+    setProcesandoId(emp.id);
+
+    const nuevoEstado = emp.estado_solicitud === "aprobado" ? "pendiente" : "aprobado";
+
     try {
-      const respuesta = await fetch(`${API_URL}/emprendimientos/${idEmprendimiento}`, {
-        method: "DELETE",
+      const respuesta = await fetch(`${API_URL}/emprendimientos/${emp.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ estado_solicitud: nuevoEstado }),
       });
-      if (respuesta.ok) {
-        setEmprendimientos(emprendimientos.filter((emp) => emp.id !== idEmprendimiento));
+
+      if (!respuesta.ok) {
+        throw new Error(`La API respondió ${respuesta.status}`);
       }
+
+      const actualizado = await respuesta.json();
+      setEmprendimientos((prev) =>
+        prev.map((item) => (item.id === emp.id ? { ...item, ...actualizado } : item))
+      );
+      setMensaje(`Estado de «${emp.nombre_local}» actualizado a ${nuevoEstado}.`);
     } catch {
-      setError("No se pudo borrar el emprendimiento. ¿Está corriendo la API?");
+      setErrorAccion("No se pudo actualizar el estado del emprendimiento. ¿Está corriendo la API?");
+    } finally {
+      setProcesandoId(null);
     }
   }
 
-  // Función que recibirá el nuevo registro creado desde FormularioEmprendimiento (Encargo E)
-  function agregar(nuevo) {
-    setEmprendimientos([...emprendimientos, nuevo]);
+  async function borrar(emp) {
+    setErrorAccion("");
+    setMensaje("");
+    setProcesandoId(emp.id);
+
+    try {
+      const respuesta = await fetch(`${API_URL}/emprendimientos/${emp.id}`, {
+        method: "DELETE",
+      });
+
+      if (!respuesta.ok) {
+        throw new Error(`La API respondió ${respuesta.status}`);
+      }
+
+      setEmprendimientos((prev) => prev.filter((item) => item.id !== emp.id));
+      setMensaje(`Se eliminó «${emp.nombre_local}» de esta ruta.`);
+    } catch {
+      setErrorAccion("No se pudo borrar el emprendimiento. ¿Está corriendo la API?");
+    } finally {
+      setProcesandoId(null);
+    }
   }
 
-  // PASO 4: Dibujar según el estado
+  function agregar(nuevo) {
+    setErrorAccion("");
+    setEmprendimientos((prev) => [...prev, nuevo]);
+    setMensaje(`Se agregó «${nuevo.nombre_local}» a esta ruta.`);
+  }
+
   if (cargando) {
     return (
       <p className="estado" role="status">
@@ -58,55 +100,95 @@ export default function EmprendimientosRuta({ rutaId }) {
     );
   }
 
-  if (error) {
+  if (errorCarga) {
     return (
       <p className="estado error" role="alert">
-        {error}
+        {errorCarga}
       </p>
     );
   }
 
   return (
-    <section className="seccion-api">
-      <h3 style={{ color: "#a7f3d0", fontSize: "1.6rem", marginBottom: "1rem" }}>
-        Emprendimientos cercanos a esta ruta
-      </h3>
+    <section className="seccion-api" aria-labelledby="titulo-emprendimientos-ruta">
+      <div className="seccion-api-cabecera">
+        <h2 id="titulo-emprendimientos-ruta" className="titulo-seccion-api" style={{ marginBottom: 0 }}>
+          Emprendimientos cercanos a esta ruta
+        </h2>
+        <span className="contador-pill">
+          {emprendimientos.length}{" "}
+          {emprendimientos.length === 1 ? "registrado" : "registrados"}
+        </span>
+      </div>
+
+      {errorAccion && (
+        <p className="estado error estado-interno" role="alert">
+          {errorAccion}
+        </p>
+      )}
+
+      {mensaje && (
+        <p className="estado exito estado-interno" role="status" aria-live="polite">
+          {mensaje}
+        </p>
+      )}
 
       {emprendimientos.length === 0 ? (
-        <p style={{ marginBottom: "1.5rem", opacity: 0.9 }}>
-          Aún no hay emprendimientos registrados en esta ruta.
+        <p className="texto-vacio-api">
+          Aún no hay emprendimientos registrados en esta ruta. Puedes sumar el primero más abajo.
         </p>
       ) : (
-        <ul>
-          {emprendimientos.map((emp) => (
-            <li className="item-api" key={emp.id}>
-              <div>
-                <h4 style={{ color: "#a7f3d0", marginBottom: "0.25rem" }}>
-                  {emp.nombre_local}
-                </h4>
-                <p style={{ fontSize: "0.95rem", marginBottom: "0.35rem" }}>
-                  {emp.descripcion}
-                </p>
-                <p style={{ fontSize: "0.85rem", opacity: 0.85 }}>
-                  <strong style={{ textTransform: "capitalize" }}>{emp.categoria}</strong> ·{" "}
-                  <span style={{ textTransform: "capitalize" }}>{emp.comuna}</span> · {emp.telefono}
-                </p>
-              </div>
+        <ul className="lista-emprendimientos-ruta">
+          {emprendimientos.map((emp) => {
+            const esAprobado = emp.estado_solicitud === "aprobado";
+            const ocupado = procesandoId === emp.id;
 
-              <button
-                type="button"
-                className="btn-borrar"
-                aria-label={`Borrar el emprendimiento ${emp.nombre_local}`}
-                onClick={() => borrar(emp.id)}
-              >
-                Borrar
-              </button>
-            </li>
-          ))}
+            return (
+              <li className="item-api" key={emp.id}>
+                <div className="item-api-info">
+                  <div className="item-api-titulo-fila">
+                    <h3 className="item-api-titulo">{emp.nombre_local}</h3>
+                    <span className={`badge-solicitud ${esAprobado ? "aprobado" : "pendiente"}`}>
+                      {esAprobado ? "Aprobado" : "Pendiente"}
+                    </span>
+                  </div>
+                  <p className="item-api-desc">{emp.descripcion}</p>
+                  <p className="item-api-meta">
+                    <strong style={{ textTransform: "capitalize" }}>{emp.categoria}</strong> ·{" "}
+                    <span style={{ textTransform: "capitalize" }}>{emp.comuna}</span> · {emp.telefono}
+                  </p>
+                </div>
+
+                <div className="acciones-item">
+                  <button
+                    type="button"
+                    className="btn-estado-sm"
+                    disabled={ocupado}
+                    aria-label={
+                      esAprobado
+                        ? `Marcar ${emp.nombre_local} como pendiente`
+                        : `Aprobar el emprendimiento ${emp.nombre_local}`
+                    }
+                    onClick={() => cambiarEstado(emp)}
+                  >
+                    {ocupado ? "..." : esAprobado ? "Dejar pendiente" : "Aprobar"}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="btn-borrar btn-borrar-sm"
+                    disabled={ocupado}
+                    aria-label={`Borrar el emprendimiento ${emp.nombre_local}`}
+                    onClick={() => borrar(emp)}
+                  >
+                    {ocupado ? "..." : "Borrar"}
+                  </button>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
 
-      {/* Por ahora mostrará "Formulario pendiente" hasta fusionar el Encargo E */}
       <FormularioEmprendimiento rutaId={rutaId} onCreada={agregar} />
     </section>
   );

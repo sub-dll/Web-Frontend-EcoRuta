@@ -1,35 +1,57 @@
+import { Link } from "react-router";
+
 export default function RutasDestacadas({ rutas }) {
-  // Tomamos solo las primeras 3 rutas del arreglo de datos
-  const destacadas = rutas.slice(0, 3);
+  const abiertas = rutas.filter((ruta) => ruta.estado === "Activa");
+  const destacadas = (abiertas.length > 0 ? abiertas : rutas).slice(0, 3);
 
   return (
-    <aside className="top-routes-section" style={{ flex: 1 }}>
-      <h2 style={{ textAlign: "center", marginBottom: "1rem" }}>Rutas Destacadas</h2>
-      
+    <aside className="top-routes-section" aria-labelledby="titulo-destacadas">
+      <h2 id="titulo-destacadas" className="titulo-pagina titulo-lateral">
+        Rutas Destacadas
+      </h2>
+
       <div className="top-routes-grid">
-        {/* Recorremos solo las 3 rutas destacadas */}
-        {destacadas.map((ruta) => (
-          <article className="card" key={ruta.id}>
-            <img src={ruta.imagen} alt={ruta.alt} />
-            
-            <div className="card-content">
-              {/* Usamos h3 para mantener la jerarquía semántica dentro del aside */}
-              <h3>{ruta.nombre}</h3>
-              
-              <dl className="details">
-                <dt>Distancia</dt>
-                <dd>{ruta.distanciaKm} km</dd>
-                
-                <dt>Dificultad</dt>
-                <dd style={{ textTransform: "capitalize" }}>{ruta.dificultad}</dd>
-              </dl>
-              
-              <a href="#" className="view-more" aria-label={`Ver detalles de ${ruta.nombre}`}>
-                Ver Detalles
-              </a>
-            </div>
-          </article>
-        ))}
+        {destacadas.map((ruta) => {
+          const estaAbierta = ruta.estado === "Activa";
+          return (
+            <article
+              className={"card" + (!estaAbierta ? " card-ruta-cerrada" : "")}
+              key={ruta.id}
+            >
+              <div className="card-imagen-wrap">
+                <img src={ruta.imagen} alt={ruta.alt} />
+                <span
+                  className={
+                    "badge-estado card-badge-overlay " +
+                    (estaAbierta ? "abierta" : "cerrada")
+                  }
+                >
+                  {estaAbierta ? "Abierta" : "Cerrada"}
+                </span>
+              </div>
+
+              <div className="card-content">
+                <h3>{ruta.nombre}</h3>
+
+                <dl className="details">
+                  <dt>Distancia</dt>
+                  <dd>{ruta.distanciaKm} km</dd>
+
+                  <dt>Dificultad</dt>
+                  <dd style={{ textTransform: "capitalize" }}>{ruta.dificultad}</dd>
+                </dl>
+
+                <Link
+                  to={"/rutas/" + ruta.id}
+                  className="view-more"
+                  aria-label={"Ver detalles de " + ruta.nombre}
+                >
+                  Ver Detalles
+                </Link>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </aside>
   );

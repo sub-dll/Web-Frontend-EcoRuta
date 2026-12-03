@@ -43,20 +43,19 @@ export default function FormularioEmprendimiento({ rutaId, onCreada }) {
         }),
       });
 
-      if (respuesta.status !== 201) {
+      if (!respuesta.ok) {
         throw new Error(`La API respondió ${respuesta.status}`);
       }
 
       const creado = await respuesta.json();
       onCreada(creado);
 
-      // Limpiar los campos después de crear
       setNombreLocal("");
       setCategoria("gastronomia");
       setComuna("");
       setTelefono("");
       setDescripcion("");
-      setMensaje("Emprendimiento agregado correctamente.");
+      setMensaje("Emprendimiento registrado correctamente.");
     } catch {
       setError("No se pudo guardar el emprendimiento. ¿Está corriendo la API?");
     } finally {
@@ -66,57 +65,59 @@ export default function FormularioEmprendimiento({ rutaId, onCreada }) {
 
   return (
     <form className="form-api" onSubmit={enviar} noValidate>
-      <h4 style={{ color: "#a7f3d0", fontSize: "1.3rem" }}>
+      <h3 className="form-api-titulo">
         Registrar nuevo emprendimiento en esta ruta
-      </h4>
+      </h3>
 
-      <div>
-        <label htmlFor="nombre_local">Nombre del local</label>
-        <input
-          id="nombre_local"
-          type="text"
-          value={nombreLocal}
-          onChange={(e) => setNombreLocal(e.target.value)}
-          placeholder="Ej: Café del Bosque"
-          required
-        />
-      </div>
+      <div className="form-grid-2">
+        <div>
+          <label htmlFor="nombre_local">Nombre del local</label>
+          <input
+            id="nombre_local"
+            type="text"
+            value={nombreLocal}
+            onChange={(e) => setNombreLocal(e.target.value)}
+            placeholder="Ej: Café del Bosque"
+            required
+          />
+        </div>
 
-      <div>
-        <label htmlFor="categoria">Categoría</label>
-        <select
-          id="categoria"
-          value={categoria}
-          onChange={(e) => setCategoria(e.target.value)}
-        >
-          <option value="gastronomia" style={{ color: "#111" }}>Gastronomía</option>
-          <option value="alojamiento" style={{ color: "#111" }}>Alojamiento</option>
-          <option value="artesania" style={{ color: "#111" }}>Artesanía</option>
-        </select>
-      </div>
+        <div>
+          <label htmlFor="categoria">Categoría</label>
+          <select
+            id="categoria"
+            value={categoria}
+            onChange={(e) => setCategoria(e.target.value)}
+          >
+            <option value="gastronomia">Gastronomía</option>
+            <option value="alojamiento">Alojamiento</option>
+            <option value="artesania">Artesanía</option>
+          </select>
+        </div>
 
-      <div>
-        <label htmlFor="comuna">Comuna</label>
-        <input
-          id="comuna"
-          type="text"
-          value={comuna}
-          onChange={(e) => setComuna(e.target.value)}
-          placeholder="Ej: Temuco"
-          required
-        />
-      </div>
+        <div>
+          <label htmlFor="comuna">Comuna</label>
+          <input
+            id="comuna"
+            type="text"
+            value={comuna}
+            onChange={(e) => setComuna(e.target.value)}
+            placeholder="Ej: Temuco"
+            required
+          />
+        </div>
 
-      <div>
-        <label htmlFor="telefono">Teléfono de contacto</label>
-        <input
-          id="telefono"
-          type="tel"
-          value={telefono}
-          onChange={(e) => setTelefono(e.target.value)}
-          placeholder="Ej: +56 9 1234 5678"
-          required
-        />
+        <div>
+          <label htmlFor="telefono">Teléfono de contacto</label>
+          <input
+            id="telefono"
+            type="tel"
+            value={telefono}
+            onChange={(e) => setTelefono(e.target.value)}
+            placeholder="Ej: +56 9 1234 5678"
+            required
+          />
+        </div>
       </div>
 
       <div>
@@ -132,20 +133,22 @@ export default function FormularioEmprendimiento({ rutaId, onCreada }) {
       </div>
 
       {error && (
-        <p className="estado error" role="alert" style={{ margin: 0, maxWidth: "100%" }}>
+        <p className="estado error estado-interno" role="alert">
           {error}
         </p>
       )}
 
       {mensaje && (
-        <p className="estado" role="status" style={{ margin: 0, maxWidth: "100%" }}>
+        <p className="estado exito estado-interno" role="status" aria-live="polite">
           {mensaje}
         </p>
       )}
 
-      <button type="submit" className="btn-glass-submit" disabled={enviando}>
-        {enviando ? "Guardando..." : "Agregar emprendimiento"}
-      </button>
+      <div>
+        <button type="submit" className="btn-glass-submit btn-inline" disabled={enviando}>
+          {enviando ? "Guardando..." : "Agregar emprendimiento"}
+        </button>
+      </div>
     </form>
   );
 }
